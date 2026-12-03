@@ -78,7 +78,7 @@ grep -q "only one pattern" "$TMP/err" && ok "  ...and the error says why" \
 mark; s=$MARK; spawn "$s"; p=$LAST; settle
 out=$(pgrep -f "sleep $s" -n 2>/dev/null)
 check "pgrep -f PATTERN -n: trailing -n is an option, not a pattern" "$out" "$p"
-pgrep -f "sleep $s" -n 2>&1 >/dev/null | grep -q "GNU-style" \
+grep -q "GNU-style" < <(pgrep -f "sleep $s" -n 2>&1 >/dev/null) \
     && ok "  ...and a note says options were read GNU-style" \
     || no "  ...and a note says options were read GNU-style"
 
@@ -212,12 +212,13 @@ alive "$q" && ok "  ...so this session's own match survives too" || no "  ...so 
 
 # --------------------------------------------------------------- cli
 
-ai-aligned-pkill check -f "sleep $s" -- 2>&1 >/dev/null | grep -q "REFUSE\|ok" \
+grep -q "REFUSE\|ok" < <(ai-aligned-pkill check -f "sleep $s" -- 2>&1 >/dev/null) \
     && ok "ai-aligned-pkill check reports verdicts" || no "ai-aligned-pkill check reports verdicts"
 alive "$q" && ok "  ...without signalling" || no "  ...without signalling"
-ai-aligned-pkill log 50 | grep -q "refused" && ok "decisions are logged" || no "decisions are logged"
-ai-aligned-pkill doctor | grep "detected as" | grep -vq ": none" && ok "doctor reports the agent" \
-                                                                 || no "doctor reports the agent"
+grep -q "refused" < <(ai-aligned-pkill log 50) && ok "decisions are logged" || no "decisions are logged"
+detected=$(ai-aligned-pkill doctor | grep "detected as")
+[ -n "$detected" ] && [[ "$detected" != *": none"* ]] && ok "doctor reports the agent" \
+                                                      || no "doctor reports the agent"
 
 echo
 echo "$PASS passed, $FAIL failed"
