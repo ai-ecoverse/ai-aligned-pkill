@@ -1,8 +1,8 @@
 # ai-aligned-pkill
 
-![A giant tin robot sulks in a playpen in the middle of a city, the name ai-aligned-pkill on its bars](https://raw.githubusercontent.com/ai-ecoverse/ai-aligned-pkill/main/docs/hero.webp)
-
 [![1% Vibe_Coded](https://img.shields.io/badge/1%25-Vibe_Coded-ff69b4?style=for-the-badge&logo=robot&logoColor=white)](https://github.com/ai-ecoverse/vibe-coded-badge-action)
+
+![A giant tin robot sulks in a playpen in the middle of a city, the name ai-aligned-pkill on its bars](https://raw.githubusercontent.com/ai-ecoverse/ai-aligned-pkill/main/docs/hero.webp)
 
 > **AI is going to pkill us all\***
 >
